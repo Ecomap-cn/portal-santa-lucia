@@ -1,255 +1,54 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Santa Lúcia – Mapas Interativos</title>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #333;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background: #1f4b70;
-      color: #fff;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-logo img {
-      max-height: 48px;
-      width: auto;
-      display: block;
-    }
-
-    .brand-text h1 {
-      font-size: 18px;
-      margin-bottom: 2px;
-    }
-
-    .brand-text p {
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    main {
-      flex: 1;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .intro {
-      margin-bottom: 16px;
-    }
-
-    .intro h2 {
-      font-size: 20px;
-      margin-bottom: 4px;
-    }
-
-    .intro p {
-      font-size: 14px;
-      color: #555;
-    }
-
-    .section-header {
-      margin-top: 22px;
-      margin-bottom: 6px;
-    }
-
-    .grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 16px;
-      align-items: stretch;
-    }
-
-    .card-link {
-      text-decoration: none;
-      color: inherit;
-      width: 260px;
-      max-width: 100%;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 8px;
-      padding: 14px 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      height: 100%;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-
-    .card-title {
-      font-weight: bold;
-      font-size: 15px;
-      margin-bottom: 2px;
-    }
-
-    .card-subtitle {
-      font-size: 13px;
-      color: #777;
-    }
-
-    .card-meta {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #666;
-    }
-
-    .card-pending {
-      border-left: 4px solid #f0ad4e;
-    }
-
-    .card-active {
-      border-left: 4px solid #1f8b4c;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 11px;
-      color: #777;
-      padding: 10px 0 14px 0;
-    }
-
-    
-    .logout-wrap{
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-    .logout-btn{
-      border:1px solid rgba(255,255,255,.55);
-      background: rgba(255,255,255,.12);
-      color:#fff;
-      font-weight:700;
-      padding:8px 12px;
-      border-radius:8px;
-      cursor:pointer;
-    }
-    .logout-btn:hover{ background: rgba(255,255,255,.18); }
-
-
-
-    /* ===== Busca de propriedades ===== */
-    .search-panel {
-      background: #fff;
-      border-radius: 8px;
-      padding: 14px 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      margin: 14px 0 18px 0;
-    }
-
-    .search-panel label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      color: #444;
-      margin-bottom: 6px;
-    }
-
-    .search-input {
-      width: 100%;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: #1f4b70;
-      box-shadow: 0 0 0 2px rgba(31,75,112,0.12);
-    }
-
-    .search-status {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #666;
-    }
-
-    .search-hidden {
-      display: none !important;
-    }
-
-    .section-hidden-by-search {
-      display: none !important;
-    }
-
-
-    @media (max-width: 600px) {
-      header {
-        padding: 12px 16px;
-      }
-
-      .brand-text h1 {
-        font-size: 16px;
-      }
-
-      .intro h2 {
-        font-size: 18px;
-      }
-    }
-  
-.header-search{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-left:auto;
-  margin-right:16px;
-}
-.header-search input{
-  width:280px;
-  padding:8px 12px;
-  border-radius:8px;
-  border:1px solid rgba(255,255,255,.45);
-  background:rgba(255,255,255,.15);
-  color:#fff;
-}
-.header-search input::placeholder{color:rgba(255,255,255,.85);}
-@media (max-width:900px){
- .header-search{order:3;width:100%;margin:10px 0 0;}
- .header-search input{width:100%;}
-}
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#263c32;background:#f0f3ef;font-size:14px;--green:#14382d;--accent:#276d51;--muted:#65796d;--border:#dfe6df;--sidebar-width:278px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden}button,input,a{font:inherit}button{cursor:pointer}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #83c1a7;outline-offset:2px}
+.portal{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
+.topbar{background:var(--green);color:#fff;display:flex;align-items:center;gap:17px;min-height:68px;padding:9px 20px;flex-shrink:0;border-bottom:1px solid #375447;box-shadow:0 2px 12px #092e2220;z-index:2}
+.menu-toggle{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #6d8b7b;border-radius:8px;background:#ffffff09;color:#fff;font-size:21px;line-height:1}
+.menu-toggle:hover,.logout-btn:hover{background:#ffffff20}
+.brand{display:flex;gap:16px;align-items:center;min-width:0}
+.brand-logo{width:158px;max-width:100%;max-height:48px;object-fit:contain}
+.brand-text{border-left:1px solid #82988b70;padding-left:16px;min-width:0}
+.brand-text h1{font-size:16px;margin:0;white-space:nowrap;font-weight:650;letter-spacing:-.2px}
+.brand-text p{font-size:11px;color:#c6d8cd;margin:4px 0 0}
+.header-end{margin-left:auto;display:flex;align-items:center;gap:14px;min-width:0}
+.current-view{border-right:1px solid #82988b70;padding-right:14px;color:#e0ece3;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(32vw,360px)}
+.logout-btn{border:1px solid #7c9789;background:transparent;color:white;padding:8px 13px;border-radius:7px;font-size:12px;font-weight:650;white-space:nowrap}
+.workspace{display:flex;flex:1;min-height:0;min-width:0;position:relative}
+.sidebar{width:var(--sidebar-width);flex:0 0 var(--sidebar-width);display:flex;flex-direction:column;min-height:0;background:#fbfcfa;border-right:1px solid var(--border);z-index:1}
+.sidebar-top{padding:17px 13px 12px;border-bottom:1px solid var(--border);display:grid;gap:7px}
+.nav-link{display:flex;align-items:center;gap:10px;color:#254537;font-weight:550;text-decoration:none;border:1px solid transparent;border-radius:7px;min-height:36px;padding:8px 9px;line-height:1.35}
+.nav-link:hover{background:#edf3ed}
+.nav-link[aria-current="page"]{background:#e2f0e7;border-color:#cce3d2;color:#174c35;font-weight:700}
+.tool-link{font-size:13px;min-height:42px;padding:9px 10px}
+.nav-icon{width:20px;flex:0 0 20px;text-align:center;color:#28744f;font-size:18px;line-height:1}
+.search-area{padding:14px 15px 7px}
+.search-area label{display:block;font-size:12px;font-weight:650;color:#3a5647;margin:0 0 6px}
+.search-input{width:100%;min-height:37px;border:1px solid #cbd8cf;border-radius:7px;padding:8px 10px;background:#fff;color:#233c30;font-size:12px}
+.search-status{font-size:11px;color:var(--muted);min-height:15px;margin:7px 0 0}
+.farm-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:1px 11px 10px;scrollbar-width:thin;scrollbar-color:#c4d1c5 transparent}
+.farm-group{margin:3px 0 8px}
+.farm-group summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;background:#f0f4ee;color:#2d4c3b;border-radius:7px;padding:10px 9px;font-size:12px;font-weight:700;user-select:none}
+.farm-group summary::-webkit-details-marker{display:none}
+.farm-group summary:before{content:"";width:7px;height:7px;border-right:1.7px solid #587765;border-bottom:1.7px solid #587765;transform:rotate(-45deg);margin-right:2px}
+.farm-group[open] summary:before{transform:rotate(45deg) translate(-1px,-1px)}
+.group-count{margin-left:auto;font-weight:500;color:#64786b;font-size:11px}
+.farm-list{padding:4px 0 0 3px}
+.farm-link{font-size:12px;min-height:34px;gap:9px;padding:7px 8px 7px 12px;color:#374e41}
+.farm-link:before{content:"";height:6px;width:6px;background:#94ad98;flex:0 0 6px;border-radius:50%}
+.farm-link[aria-current="page"]:before{background:#286c4d}
+.sidebar-footer{padding:10px 14px;border-top:1px solid var(--border);font-size:10px;color:#6b7f72;line-height:1.4;flex-shrink:0}
+.viewer{flex:1;min-height:0;min-width:0;background:#eaf0ea;position:relative}
+.viewer iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.loading{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:8px 13px;background:#fff;border:1px solid #d5e0d7;border-radius:7px;box-shadow:0 2px 8px #14382d1c;color:#416250;font-size:12px;pointer-events:none;z-index:1;white-space:nowrap}
+@media(max-width:1100px){:root{--sidebar-width:240px}.brand-logo{width:136px}.brand-text h1{font-size:14px}.topbar{gap:12px;padding:9px 13px}.brand{gap:12px}.brand-text{padding-left:12px}.current-view{max-width:27vw}}
+@media(max-width:760px){:root{--sidebar-width:min(290px,86vw)}.topbar{min-height:56px;padding:8px 10px;gap:9px}.brand{gap:8px}.brand-logo{width:112px;max-height:37px}.brand-text{padding-left:8px}.brand-text h1{font-size:12px;white-space:normal;max-width:105px;line-height:1.15}.brand-text p,.current-view{display:none}.header-end{gap:0}.logout-btn{padding:7px 10px}.menu-toggle{width:32px;height:32px;flex-basis:32px}.sidebar{position:absolute;top:0;bottom:0;left:0;box-shadow:4px 0 20px #14271b26}.mobile-shade{position:absolute;inset:0;background:#102b2450;z-index:1;border:0;cursor:default}.sidebar{z-index:2}}
+@media(min-width:761px){.mobile-shade{display:none!important}}
 </style>
 <script>
   (function(){
@@ -284,336 +83,143 @@
   </script>
 </head>
 <body>
-<header>
-<div class="brand">
-<div class="brand-logo">
-<!-- Logotipo do cliente -->
-<img alt="Santa Lúcia" src="images/logo-site-final-2.png"/>
-</div>
-<div class="brand-text">
-<h1>Portal Santa Lúcia – Mapas Interativos</h1>
-<p>Uso do solo, áreas de Pinus, inventário e análises espaciais.</p>
-</div>
-</div>
-<div class="header-search"><label for="farmSearch" style="display:none">Buscar</label><input autocomplete="off" id="farmSearch" placeholder="Buscar fazenda..." type="search"/></div><div class="logout-wrap">
-<button class="logout-btn" id="btnLogout" title="Sair" type="button">Sair</button>
-</div>
+<div class="portal" id="portalApp" hidden>
+<header class="topbar">
+  <button type="button" id="toggleMenu" class="menu-toggle" aria-controls="portalSidebar" aria-expanded="true" aria-label="Ocultar menu" title="Ocultar menu">☰</button>
+  <div class="brand">
+    <img class="brand-logo" src="images/logo-site-final-2.png" alt="Santa Lúcia">
+    <div class="brand-text"><h1>Portal Santa Lúcia</h1><p>Gestão florestal · Mapas interativos</p></div>
+  </div>
+  <div class="header-end"><div class="current-view" id="currentView" aria-live="polite">Mapa logístico</div><button class="logout-btn" id="btnLogout" title="Sair" type="button">Sair</button></div>
 </header>
-<main>
-<section class="intro">
-<h2>Selecione a propriedade</h2>
-<p>
-        Clique em uma das propriedades abaixo para acessar o mapa interativo.
-        Conforme os projetos forem concluídos, cada botão será associado ao
-        respectivo mapa detalhado.
-      </p>
-</section>
-<!-- Resumo Geral -->
-<section class="intro section-header">
-<h2>Resumo geral</h2>
-<p>Consolidado de áreas plantadas por fazenda e por ano de plantio.</p>
-</section>
-<section class="grid">
-<a class="card-link" href="resumo.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Resumo Geral – Áreas Plantadas</div>
-<div class="card-subtitle">Tabela consolidada (Fazenda × Ano)</div>
-</div>
-<div class="card-meta">
-            Visualize o total de hectares plantados por fazenda e por ano de plantio.
-          </div>
-</article>
-</a>
-</section>
-<!-- Áreas Próprias -->
-<section class="intro section-header property-section-header" data-section-title="Áreas próprias">
-<h2>Áreas próprias</h2>
-<p>Mapa interativo, uso do solo, hidrografia, projetos de plantio, ortomosaico e documentação fundiária.</p>
-</section>
-<section class="grid property-grid" data-section-title="Áreas próprias">
-<!-- Fazenda Adelir Bortoli -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_adelir_bortoli/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Adelir Bortoli</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Aparecidinha -->
-<a class="card-link" href="fazendas_proprias/fazenda_aparecidinha/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Aparecidinha</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Madekin -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-01/fazenda_madekin/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Madekin</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Do Alegre - São Pasqual -->
-<a class="card-link" href="fazendas_proprias/fazenda_do_alegre/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Do Alegre - São Pasqual</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-02/fazenda_invernadinha/index.html" target="_blank"><article class="card card-active"><div><div class="card-title">Fazenda Invernadinha</div><div class="card-subtitle">Área própria</div></div></article></a><a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-01/fazenda_linha_gaucha_grassi/index.html" target="_blank"><article class="card card-active"><div><div class="card-title">Fazenda Linha Gaúcha - Grassi</div><div class="card-subtitle">Área própria</div></div></article></a><a class="card-link" href="fazendas_proprias/fazenda_colonia_sao_francisco/index.html" target="_blank"><article class="card card-active"><div><div class="card-title">Fazenda Colônia São Francisco</div><div class="card-subtitle">Área própria</div></div></article></a><a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-03/fazenda_espigao_branco/index.html" target="_blank"><article class="card card-active"><div><div class="card-title">Fazenda Espigão Branco</div><div class="card-subtitle">Área própria</div></div></article></a>
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-02/fazenda_palmeira_1_e_2/index.html" target="_blank"><article class="card card-active"><div><div class="card-title">Fazenda Palmeira 1 e 2</div><div class="card-subtitle">Área própria</div></div></article></a>
-<a class="card-link" href="fazendas_proprias/fazenda_aranha/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Aranha</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_arvoredo/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Arvoredo</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Barra Grande -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_barra_grande/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Barra Grande</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Colônia do Salto -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_colonia_do_salto/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Colônia do Salto</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Colônia São Paulo -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_colonia_sao_paulo/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Colônia São Paulo</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda dos Laurindos -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_dos_laurindos/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda dos Laurindos</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Dos Souza -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_dos_souza/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Dos Souza</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Kemmer -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_kemmer/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Kemmer</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<!-- Fazenda Luis Busnello -->
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_luis_busnello/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Luis Busnello</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-03/fazenda_entre_rios_sergio/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Entre Rios - Sérgio/Edson</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-03/fazenda_entre_rios_rietta/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Entre Rios - Rietta</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-pocinhos/" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Pocinhos</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-04/fazenda_durigon/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Durigon</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-04/fazenda_da_entrada/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda da Entrada</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-05/fazenda_mato_dos_fagundes/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Mato dos Fagundes</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-05/fazenda_boa_esperanca/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Boa Esperança</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_invernada_do_pouso/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Invernada do Pouso</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_usina_anita/index.html" target="_blank" rel="noopener">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Usina Anita Garibaldi</div>
-<div class="card-subtitle">Área própria</div>
-</div>
-</article>
-</a>
-
-</section>
-<!-- Áreas Arrendadas -->
-<section class="intro section-header property-section-header" data-section-title="Áreas arrendadas">
-<h2>Áreas arrendadas</h2>
-<p>Mapa interativo, uso do solo, hidrografia, projetos de plantio, ortomosaico e documentação fundiária.</p>
-</section>
-<section class="grid property-grid" data-section-title="Áreas arrendadas">
-<a class="card-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-08/fazenda_santo_antonio/index.html" target="_blank">
-<article class="card card-active">
-<div>
-<div class="card-title">Fazenda Santo Antônio</div>
-<div class="card-subtitle">Área arrendada</div>
-</div>
-</article>
-</a>
-</section>
+<main class="workspace">
+  <button type="button" class="mobile-shade" id="mobileShade" aria-label="Fechar menu" hidden></button>
+  <aside class="sidebar" id="portalSidebar" aria-label="Menu do portal">
+    <nav class="sidebar-top" aria-label="Ferramentas">
+      <a class="nav-link tool-link" href="https://ecomap-cn.github.io/santa-lucia-mapa-logistico/" target="portalContent" data-title="Mapa logístico" id="navLogistica" aria-current="page"><span class="nav-icon" aria-hidden="true">⌖</span><span>Mapa logístico</span></a>
+      <a class="nav-link tool-link" href="resumo.html" target="portalContent" data-title="Resumo Geral – Áreas Plantadas"><span class="nav-icon" aria-hidden="true">▤</span><span>Resumo geral de áreas plantadas</span></a>
+    </nav>
+    <div class="search-area"><label for="farmSearch">Buscar fazenda</label><input autocomplete="off" id="farmSearch" class="search-input" placeholder="Nome da fazenda..." type="search"><p class="search-status" id="farmSearchStatus" aria-live="polite"></p></div>
+    <nav class="farm-nav" aria-label="Fazendas">
+      <details class="farm-group" data-category="Áreas próprias" open><summary>Áreas próprias<span class="group-count">27</span></summary><div class="farm-list">
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_adelir_bortoli/index.html" target="portalContent" data-title="Fazenda Adelir Bortoli" data-category="Áreas próprias">Fazenda Adelir Bortoli</a>
+        <a class="nav-link farm-link" href="fazendas_proprias/fazenda_aparecidinha/index.html" target="portalContent" data-title="Fazenda Aparecidinha" data-category="Áreas próprias">Fazenda Aparecidinha</a>
+        <a class="nav-link farm-link" href="fazendas_proprias/fazenda_aranha/index.html" target="portalContent" data-title="Fazenda Aranha" data-category="Áreas próprias">Fazenda Aranha</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_arvoredo/index.html" target="portalContent" data-title="Fazenda Arvoredo" data-category="Áreas próprias">Fazenda Arvoredo</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_barra_grande/index.html" target="portalContent" data-title="Fazenda Barra Grande" data-category="Áreas próprias">Fazenda Barra Grande</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-05/fazenda_boa_esperanca/index.html" target="portalContent" data-title="Fazenda Boa Esperança" data-category="Áreas próprias">Fazenda Boa Esperança</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_colonia_do_salto/index.html" target="portalContent" data-title="Fazenda Colônia do Salto" data-category="Áreas próprias">Fazenda Colônia do Salto</a>
+        <a class="nav-link farm-link" href="fazendas_proprias/fazenda_colonia_sao_francisco/index.html" target="portalContent" data-title="Fazenda Colônia São Francisco" data-category="Áreas próprias">Fazenda Colônia São Francisco</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_colonia_sao_paulo/index.html" target="portalContent" data-title="Fazenda Colônia São Paulo" data-category="Áreas próprias">Fazenda Colônia São Paulo</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-04/fazenda_da_entrada/index.html" target="portalContent" data-title="Fazenda da Entrada" data-category="Áreas próprias">Fazenda da Entrada</a>
+        <a class="nav-link farm-link" href="fazendas_proprias/fazenda_do_alegre/index.html" target="portalContent" data-title="Fazenda Do Alegre - São Pasqual" data-category="Áreas próprias">Fazenda Do Alegre - São Pasqual</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_dos_laurindos/index.html" target="portalContent" data-title="Fazenda dos Laurindos" data-category="Áreas próprias">Fazenda dos Laurindos</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_dos_souza/index.html" target="portalContent" data-title="Fazenda Dos Souza" data-category="Áreas próprias">Fazenda Dos Souza</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-04/fazenda_durigon/index.html" target="portalContent" data-title="Fazenda Durigon" data-category="Áreas próprias">Fazenda Durigon</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-03/fazenda_entre_rios_rietta/index.html" target="portalContent" data-title="Fazenda Entre Rios - Rietta" data-category="Áreas próprias">Fazenda Entre Rios - Rietta</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-03/fazenda_entre_rios_sergio/index.html" target="portalContent" data-title="Fazenda Entre Rios - Sérgio/Edson" data-category="Áreas próprias">Fazenda Entre Rios - Sérgio/Edson</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-03/fazenda_espigao_branco/index.html" target="portalContent" data-title="Fazenda Espigão Branco" data-category="Áreas próprias">Fazenda Espigão Branco</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_invernada_do_pouso/index.html" target="portalContent" data-title="Fazenda Invernada do Pouso" data-category="Áreas próprias">Fazenda Invernada do Pouso</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-02/fazenda_invernadinha/index.html" target="portalContent" data-title="Fazenda Invernadinha" data-category="Áreas próprias">Fazenda Invernadinha</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_kemmer/index.html" target="portalContent" data-title="Fazenda Kemmer" data-category="Áreas próprias">Fazenda Kemmer</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-01/fazenda_linha_gaucha_grassi/index.html" target="portalContent" data-title="Fazenda Linha Gaúcha - Grassi" data-category="Áreas próprias">Fazenda Linha Gaúcha - Grassi</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-07/fazenda_luis_busnello/index.html" target="portalContent" data-title="Fazenda Luis Busnello" data-category="Áreas próprias">Fazenda Luis Busnello</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-01/fazenda_madekin/index.html" target="portalContent" data-title="Fazenda Madekin" data-category="Áreas próprias">Fazenda Madekin</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-05/fazenda_mato_dos_fagundes/index.html" target="portalContent" data-title="Fazenda Mato dos Fagundes" data-category="Áreas próprias">Fazenda Mato dos Fagundes</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-02/fazenda_palmeira_1_e_2/index.html" target="portalContent" data-title="Fazenda Palmeira 1 e 2" data-category="Áreas próprias">Fazenda Palmeira 1 e 2</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-pocinhos/" target="portalContent" data-title="Fazenda Pocinhos" data-category="Áreas próprias">Fazenda Pocinhos</a>
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-06/fazenda_usina_anita/index.html" target="portalContent" data-title="Fazenda Usina Anita Garibaldi" data-category="Áreas próprias">Fazenda Usina Anita Garibaldi</a>
+      </div></details>
+      <details class="farm-group" data-category="Áreas arrendadas" open><summary>Áreas arrendadas<span class="group-count">1</span></summary><div class="farm-list">
+        <a class="nav-link farm-link" href="https://ecomap-cn.github.io/santa-lucia-florestas-08/fazenda_santo_antonio/index.html" target="portalContent" data-title="Fazenda Santo Antônio" data-category="Áreas arrendadas">Fazenda Santo Antônio</a>
+      </div></details>
+    </nav>
+    <footer class="sidebar-footer">EcoMap – Levantamentos aéreos com drones, mapeamentos e soluções ambientais.</footer>
+  </aside>
+  <section class="viewer" aria-label="Visualização do projeto">
+    <div class="loading" id="loadingView" role="status" hidden>Carregando…</div>
+    <iframe id="portalContent" name="portalContent" title="Mapa logístico" allowfullscreen></iframe>
+  </section>
 </main>
-<footer>
-    EcoMap – Levantamentos aéreos com drones, mapeamentos e soluções ambientais.
-  </footer>
+</div>
 <script>
-  // ===== Busca de propriedades =====
+(function(){
+  'use strict';
   document.addEventListener('DOMContentLoaded', function(){
-    const input = document.getElementById('farmSearch');
-    const status = document.getElementById('farmSearchStatus');
-    const grids = Array.from(document.querySelectorAll('.property-grid'));
-
-    function normalizeText(value){
-      return String(value || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
+    // The original authentication listener runs first. Do not load any map before it succeeds.
+    if(typeof window.SL_logout!=='function') return;
+    const get=id=>document.getElementById(id);
+    const app=get('portalApp'),frame=get('portalContent'),sidebar=get('portalSidebar'),toggle=get('toggleMenu'),shade=get('mobileShade');
+    const links=Array.from(document.querySelectorAll('a.nav-link'));
+    const groups=Array.from(document.querySelectorAll('.farm-group'));
+    const input=get('farmSearch'),status=get('farmSearchStatus'),loader=get('loadingView');
+    const small=window.matchMedia('(max-width:760px)');
+    let selected=null,loadingTimeout=null,searching=false;
+    const previousOpen=new Map();
+    function setMenu(open){
+      sidebar.hidden=!open;
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open?'Ocultar menu':'Mostrar menu');
+      toggle.title=open?'Ocultar menu':'Mostrar menu';
+      shade.hidden=!(small.matches&&open);
     }
-
-    function filterFarms(){
-      const query = normalizeText(input ? input.value : '');
-      let visibleCount = 0;
-      let totalCount = 0;
-
-      grids.forEach(function(grid){
-        const cards = Array.from(grid.querySelectorAll('.card-link'));
-        let sectionVisible = false;
-
-        cards.forEach(function(card){
-          totalCount += 1;
-          const searchableText = normalizeText(card.textContent);
-          const matches = !query || searchableText.indexOf(query) !== -1;
-
-          card.classList.toggle('search-hidden', !matches);
-
-          if(matches){
-            visibleCount += 1;
-            sectionVisible = true;
-          }
-        });
-
-        grid.classList.toggle('section-hidden-by-search', !sectionVisible && !!query);
-
-        const sectionTitle = grid.getAttribute('data-section-title');
-        const header = document.querySelector('.property-section-header[data-section-title="' + sectionTitle + '"]');
-        if(header){
-          header.classList.toggle('section-hidden-by-search', !sectionVisible && !!query);
-        }
-      });
-
-      if(status){
-        if(!query){
-          status.textContent = 'Exibindo todas as propriedades.';
-        }else if(visibleCount === 0){
-          status.textContent = 'Nenhuma propriedade encontrada.';
-        }else if(visibleCount === 1){
-          status.textContent = '1 propriedade encontrada.';
-        }else{
-          status.textContent = visibleCount + ' propriedades encontradas.';
-        }
+    toggle.addEventListener('click',()=>setMenu(sidebar.hidden));
+    shade.addEventListener('click',()=>{setMenu(false);toggle.focus()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&small.matches&&!sidebar.hidden){setMenu(false);toggle.focus()}});
+    function screenChanged(){setMenu(!small.matches)}
+    if(small.addEventListener)small.addEventListener('change',screenChanged);
+    else if(small.addListener)small.addListener(screenChanged);
+    function load(link){
+      if(!links.includes(link))return;
+      const title=link.dataset.title,url=link.getAttribute('href');
+      links.forEach(item=>item.removeAttribute('aria-current'));
+      link.setAttribute('aria-current','page');
+      get('currentView').textContent=title;
+      get('currentView').title=title;
+      frame.title=title;
+      if(selected!==link){
+        selected=link;
+        loader.hidden=false;
+        clearTimeout(loadingTimeout);
+        loadingTimeout=setTimeout(()=>{loader.hidden=true},12000);
+        frame.setAttribute('src',url);
       }
+      if(small.matches)setMenu(false);
     }
-
-    if(input){
-      input.addEventListener('input', filterFarms);
-      filterFarms();
+    frame.addEventListener('load',()=>{loader.hidden=true;clearTimeout(loadingTimeout)});
+    links.forEach(link=>link.addEventListener('click',e=>{
+      // The portal's selections always load in the embedded viewer.
+      e.preventDefault();load(link);
+    }));
+    const normalize=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+    function filterFarms(){
+      const query=normalize(input.value);
+      if(query&&!searching){groups.forEach(g=>previousOpen.set(g,g.open));searching=true}
+      let shown=0,total=0;
+      groups.forEach(group=>{
+        let count=0;
+        const cards=group.querySelectorAll('.farm-link');
+        cards.forEach(link=>{
+          total++;
+          const matches=!query||normalize(link.dataset.title+' '+link.dataset.category).includes(query);
+          link.hidden=!matches;
+          if(matches){count++;shown++}
+        });
+        group.hidden=!!query&&!count;
+        group.querySelector('.group-count').textContent=String(count);
+        if(query&&count)group.open=true;
+        else if(!query&&searching)group.open=previousOpen.get(group);
+      });
+      if(!query&&searching){searching=false;previousOpen.clear()}
+      status.textContent=query?(shown===0?'Nenhuma fazenda encontrada.':shown===1?'1 fazenda encontrada.':shown+' fazendas encontradas.'):(total+' fazendas disponíveis');
     }
+    input.addEventListener('input',filterFarms);
+    app.hidden=false;
+    setMenu(!small.matches);
+    filterFarms();
+    load(get('navLogistica'));
   });
+})();
 </script>
 </body>
 </html>
